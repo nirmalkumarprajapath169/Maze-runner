@@ -1,0 +1,18 @@
+{
+  "random_before": {
+    "episodes": 100,
+    "success_rate": 0.07,
+    "average_steps": 132.28571428571428,
+    "average_reward": -734.49,
+    "min_steps": 74,
+    "max_steps": 179
+  },
+  "trained_after": {
+    "episodes": 100,
+    "success_rate": 1.0,
+    "average_steps": 18.0,
+    "average_reward": 83.0,
+    "min_steps": 18,
+    "max_steps": 18
+  }
+}

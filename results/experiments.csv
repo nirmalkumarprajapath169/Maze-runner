@@ -1,0 +1,4 @@
+experiment,learning_rate,discount_factor,epsilon_decay,episodes,success_rate,average_steps,average_reward,min_steps,max_steps
+"alpha=0.1, gamma=0.9, decay=0.995",0.1,0.9,0.995,100,1.0,18.0,83.0,18,18
+"alpha=0.18, gamma=0.95, decay=0.992",0.18,0.95,0.992,100,1.0,18.0,83.0,18,18
+"alpha=0.3, gamma=0.99, decay=0.985",0.3,0.99,0.985,100,1.0,18.0,83.0,18,18
