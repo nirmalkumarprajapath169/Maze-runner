@@ -8,7 +8,7 @@ from training.trainer import Trainer
 from training.experiments import run_experiments
 from evaluation import evaluate
 from evaluation.evaluator import run_episode
-from visualization.plots import save_training_plots, save_q_visualization
+from visualization.plots import save_training_plots, save_q_visualization, save_comparison_plot
 from visualization.dashboard import summarize
 
 def save_history(history,path):
@@ -43,7 +43,8 @@ def main():
     elif args.command=="evaluate":
         baseline=QLearningAgent(env.n_states,seed=args.seed); before=evaluate(env,baseline,args.tests)
         after=evaluate(env,agent,args.tests); Path("results").mkdir(exist_ok=True)
-        Path("results/comparison.json").write_text(json.dumps({"random_before":before,"trained_after":after},indent=2),encoding="utf-8")
+        Path("results/comparison.json").write_text(json.dumps({"untrained_before":before,"trained_after":after},indent=2),encoding="utf-8")
+        save_comparison_plot(before,after)
         print("Before/after:",json.dumps({"before":before,"after":after},indent=2))
 
 if __name__=="__main__": main()

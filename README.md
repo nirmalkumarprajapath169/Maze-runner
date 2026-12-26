@@ -52,9 +52,9 @@ python main.py experiment
 pytest -q
 ```
 
-Difficulty can be `easy`, `medium`, or `hard`; `--seed` changes the reproducible layout and training seed. `evaluate` loads `models/q_table.npz` when available and writes a before/after summary to `results/comparison.json`. `experiment` trains three hyperparameter combinations and saves actual measured values to `results/experiments.csv`. No experimental results are claimed in advance; run the commands to produce results for the current machine and seed.
+Difficulty can be `easy`, `medium`, or `hard`; `--seed` changes the reproducible layout and training seed. `evaluate` loads `models/q_table.npz` when available and writes a before/after summary to `results/comparison.json` plus `results/before_after.png`. `experiment` trains three hyperparameter combinations and two alternate reward schedules, then saves actual measured values to `results/experiments.csv`.
 
-Training creates `models/q_table.npz`, `results/training_history.csv`, `results/training.png`, and `results/q_values.png`. The Q visualization overlays greedy-action arrows on state-value colors. The graphs show episode reward and moving average, steps, cumulative success rate, and epsilon.
+Training creates `models/q_table.npz`, `results/training_history.csv`, `results/training.png`, and `results/q_values.png`. Evaluation creates `results/before_after.png`. The Q visualization overlays greedy-action arrows on state-value colors. The graphs show episode reward and moving average, steps, cumulative success rate, and epsilon.
 
 ## Hyperparameters
 

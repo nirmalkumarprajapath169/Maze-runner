@@ -30,3 +30,17 @@ def save_q_visualization(env, agent, output="results/q_values.png"):
             if p==env.goal: ax.text(c,r,"G",ha="center",va="center",color="white",weight="bold"); continue
             a=int(np.argmax(agent.q[env.state_id(p)])); dx,dy=arrows[a]; ax.arrow(c-dx*.4,r-dy*.4,dx,dy,color="white",head_width=.15,length_includes_head=True)
     ax.set_title("State values and greedy actions"); ax.set_xticks(range(env.cols)); ax.set_yticks(range(env.rows)); fig.tight_layout(); Path(output).parent.mkdir(parents=True,exist_ok=True); fig.savefig(output,dpi=160); plt.close(fig); return str(output)
+
+def save_comparison_plot(before, after, output="results/before_after.png"):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    Path(output).parent.mkdir(parents=True,exist_ok=True)
+    fig, axes=plt.subplots(1,3,figsize=(11,3.7))
+    metrics=(("success_rate","Success rate"),("average_steps","Average successful steps"),("average_reward","Average reward"))
+    for ax,(key,title) in zip(axes,metrics):
+        vals=[before.get(key),after.get(key)]
+        vals=[0 if v is None else v for v in vals]
+        bars=ax.bar(("Before","After"),vals,color=("#e9a23b","#3978d4")); ax.set_title(title); ax.grid(axis="y",alpha=.25)
+        for bar,value in zip(bars,vals): ax.text(bar.get_x()+bar.get_width()/2,bar.get_height(),f"{value:.2f}",ha="center",va="bottom")
+    fig.suptitle("Untrained and trained greedy policy comparison"); fig.tight_layout(); fig.savefig(output,dpi=150); plt.close(fig); return str(output)
