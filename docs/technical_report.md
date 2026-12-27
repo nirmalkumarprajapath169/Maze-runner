@@ -48,7 +48,7 @@ The default learning rate is 0.18 and discount is 0.95. They allow meaningful up
 
 ## Visualization
 
-The Pygame window displays walls, endpoints, visited positions, current position, and live episode metrics. Space launches random exploration, Enter launches the learned policy, N steps once, and P pauses. Matplotlib writes reward and moving-average, step-count, cumulative-success, and epsilon curves. The Q heatmap displays maximum state values and greedy action arrows.
+The Pygame window displays walls, endpoints, visited positions, current position, and live episode metrics. Space launches random exploration, Enter launches the learned policy, N steps once, and P pauses. The optional local Flask browser interface (`python web_app.py`) provides live training progress, a reward curve, a maze animation, random and learned policy playback, and a Q-value map. Matplotlib writes reward and moving-average, step-count, cumulative-success, and epsilon curves. The Q heatmap displays maximum state values and greedy action arrows.
 
 ## Before-and-after comparison
 

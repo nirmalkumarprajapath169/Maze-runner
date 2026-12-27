@@ -52,6 +52,16 @@ python main.py experiment
 pytest -q
 ```
 
+## Browser frontend
+
+Install the requirements, then start the local dashboard:
+
+```bash
+python web_app.py
+```
+
+Open `http://127.0.0.1:5000`. Choose a maze difficulty and episode count, then select **Train agent** to watch episode progress and the reward curve update. **Random explore** and **Run learned policy** animate the agent in the maze; **Step** advances the current learned run one action. The state-value map visualizes the best learned Q-value for each cell. The browser interface uses the same Python environment and Q-table as the command-line and Pygame interfaces.
+
 Difficulty can be `easy`, `medium`, or `hard`; `--seed` changes the reproducible layout and training seed. `evaluate` loads `models/q_table.npz` when available and writes a before/after summary to `results/comparison.json` plus `results/before_after.png`. `experiment` trains three hyperparameter combinations and two alternate reward schedules, then saves actual measured values to `results/experiments.csv`.
 
 Training creates `models/q_table.npz`, `results/training_history.csv`, `results/training.png`, and `results/q_values.png`. Evaluation creates `results/before_after.png`. The Q visualization overlays greedy-action arrows on state-value colors. The graphs show episode reward and moving average, steps, cumulative success rate, and epsilon.

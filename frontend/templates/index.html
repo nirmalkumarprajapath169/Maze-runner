@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220"><title>Maze Runner | Q-Learning Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <a class="brand" href="/"><span class="brand-mark">M</span><span>MAZE RUNNER<small>Q-LEARNING LAB</small></span></a>
+      <div class="rail-label">WORKSPACE</div>
+      <a class="nav active" href="#lab"><span>▦</span> Training lab</a>
+      <a class="nav" href="#insights"><span>◒</span> Learning insights</a>
+      <div class="rail-bottom"><span class="live-dot"></span> LOCAL MODEL <span id="modelState" class="model-state">checking…</span></div>
+    </aside>
+    <main id="lab">
+      <header class="topbar"><div><div class="eyebrow">REINFORCEMENT LEARNING / PLAYGROUND</div><h1>Maze Runner</h1><p>Teach an agent to find the goal through trial, feedback, and Q-Learning.</p></div><div class="top-chip"><span class="live-dot"></span> Browser demo <span class="chip-separator">·</span> Python engine</div></header>
+      <section class="metric-grid">
+        <article class="metric"><span>EPISODE</span><strong id="episodeMetric">—</strong><small id="episodeSub">Ready to learn</small></article>
+        <article class="metric"><span>SUCCESS RATE</span><strong id="successMetric">—</strong><small>training episodes</small></article>
+        <article class="metric"><span>AVG. REWARD</span><strong id="rewardMetric">—</strong><small>recent 50 episodes</small></article>
+        <article class="metric"><span>EXPLORATION ε</span><strong id="epsilonMetric">—</strong><small>random action chance</small></article>
+      </section>
+      <section class="workspace">
+        <article class="panel maze-panel">
+          <div class="panel-heading"><div><span class="eyebrow">ENVIRONMENT</span><h2>Maze simulation</h2></div><span id="runBadge" class="badge">READY</span></div>
+          <div class="maze-wrap"><div id="maze" class="maze" aria-label="Maze grid"></div></div>
+          <div class="legend"><span><i class="dot start"></i>Start</span><span><i class="dot goal"></i>Goal</span><span><i class="dot wall"></i>Wall</span><span><i class="dot trail"></i>Agent trail</span><span><i class="dot agent"></i>Agent</span></div>
+          <div class="run-stats"><div><small>STEPS</small><b id="stepsValue">0</b></div><div><small>EPISODE REWARD</small><b id="runReward">0</b></div><div><small>LAST DECISION</small><b id="decisionValue">—</b></div></div>
+          <div class="controls"><button id="randomBtn" class="button secondary">↝ &nbsp; Random explore</button><button id="trainedBtn" class="button primary">▶ &nbsp; Run learned policy</button><button id="stepBtn" class="button icon-button" title="Take one step">Step</button></div>
+          <div class="speed-control"><label for="speed">Playback speed</label><input id="speed" type="range" min="1" max="12" value="6"><span id="speedLabel">6 steps/s</span><button id="stopBtn" class="text-button">Stop</button></div>
+        </article>
+        <div class="right-column">
+          <article class="panel training-panel"><div class="panel-heading"><div><span class="eyebrow">Q-LEARNING</span><h2>Training controls</h2></div><span class="spark">✳</span></div>
+            <div class="field-row"><label>Maze difficulty<select id="difficulty"><option value="easy">Easy · 7 × 9</option><option value="medium" selected>Medium · 9 × 11</option><option value="hard">Hard · 13 × 15</option></select></label><label>Episodes<input id="episodes" type="number" min="1" max="100000" value="1400"></label></div>
+            <button id="trainBtn" class="button train-button">✳ &nbsp; Train agent</button>
+            <div class="progress-head"><span id="trainStatus">Ready to train</span><b id="progressPercent">0%</b></div><div class="progress"><i id="progressBar"></i></div>
+            <div class="training-note"><span>i</span><p>Training runs on the Python Q-Learning engine. Your Q-table and charts are saved locally when it finishes.</p></div>
+          </article>
+          <article class="panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">PERFORMANCE</span><h2>Learning curve</h2></div><span class="chart-key"><i></i> Reward</span></div><canvas id="chart" height="160" aria-label="Episode reward chart"></canvas><div class="chart-foot"><span>Episode 1</span><span id="chartEnd">Awaiting training</span></div></article>
+        </div>
+      </section>
+      <section class="bottom-grid" id="insights"><article class="panel insight"><div class="insight-icon">↗</div><div><span class="eyebrow">HOW IT LEARNS</span><h3>Explore first. Improve over time.</h3><p>At the start, the agent takes random actions. Good outcomes raise the value of the actions that led there; penalties make collisions and wasted steps less attractive. As epsilon decays, it increasingly follows its best learned action.</p></div></article><article class="panel q-panel"><div class="panel-heading"><div><span class="eyebrow">POLICY MAP</span><h2>State value</h2></div><span class="q-hint">Higher value = brighter</span></div><div id="qMap" class="q-map"></div><div class="q-caption">Each tile shows the learned value of the best action from that cell.</div></article></section>
+      <footer>MAZE RUNNER <span>·</span> A small, transparent Q-Learning demonstration</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
