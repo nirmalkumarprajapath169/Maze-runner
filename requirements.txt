@@ -3,3 +3,4 @@ matplotlib>=3.7
 pygame>=2.5
 pytest>=7.0
 flask>=3.0
+gunicorn>=22.0; platform_system != "Windows"

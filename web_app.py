@@ -56,6 +56,11 @@ def home():
     return render_template("index.html")
 
 
+@app.get("/healthz")
+def healthcheck():
+    return jsonify(status="ok")
+
+
 @app.get("/api/state")
 def api_state():
     return jsonify(serializable_state())
